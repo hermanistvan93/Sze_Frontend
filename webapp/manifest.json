@@ -1,0 +1,126 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "northwindproducts",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.5",
+      "toolsId": "0c1ed5d6-49c9-4cc4-a6b7-ac157f78cfcf"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/northwind/northwind.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.142.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "northwindproducts.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "northwindproducts.view",
+        "async": true,
+        "viewPath": "northwindproducts.view"
+      },
+      "routes": [
+        {
+          "name": "RouteProductList",
+          "pattern": ":?query:",
+          "target": [
+            "TargetProductList"
+          ]
+        },
+        {
+          "name": "Details",
+          "pattern": "{ProductID}",
+          "target": [
+            "ProductDetails"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetProductList": {
+          "id": "ProductList",
+          "name": "ProductList"
+        },
+        "ProductDetails": {
+          "viewType": "XML",
+          "viewId": "ProductDetails",
+          "viewName": "ProductDetails"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "northwindproducts.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

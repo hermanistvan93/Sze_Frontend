@@ -1,0 +1,41 @@
+<mvc:View controllerName="northwindproducts.controller.ProductList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <Toolbar id="productSearch"  class="sapUiResponsiveMargin"  >
+            <SearchField width="50%" search="onFilter"/>
+            <ToolbarSpacer/>
+            <Button icon="sap-icon://add" text="Add new product" press="onNewProduct"/>
+        </Toolbar>
+        <Table id="productTable" items="{/Products}" itemPress="onProductPressed">
+            <columns>
+                <Column id="productColumn">
+                    <Text text="Product"></Text>
+                </Column>
+                <Column>
+                    <Text text="Price"></Text>
+                </Column>
+                <Column>
+                    <Text text="Unit in stock"></Text>
+                </Column>
+                <Column>
+                    <Text text="Supplier details"></Text>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem type="Navigation" >
+                    <cells>
+                        <ObjectIdentifier title="{ProductName}" text="{ProductID}"/>
+                        <Text text="{path: 'UnitPrice', formatter: '.formatter.PriceFormatter'}"></Text>
+                        <ObjectStatus
+							class="sapUiSmallMarginBottom"
+							text="{UnitsInStock}"
+							active="false"
+							state="{= ${UnitsInStock} > 10 ? 'Success' : 'Error' }" />
+                        <Button text="Supplier details" icon="sap-icon://information" press="onShowSupplierDetails" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>

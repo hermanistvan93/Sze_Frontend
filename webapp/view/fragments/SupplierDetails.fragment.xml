@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+	<Dialog busyIndicatorDelay="50" title="{i18n>title_supplierInfo}" showHeader="true">
+		<content>
+			<f:SimpleForm editable="false" layout="ResponsiveGridLayout">
+				<f:content>
+					<Label text="{i18n>label_companyName}"/>
+					<Input editable="false" value="{SupplierDetails>CompanyName}"/>
+					<Label text="{i18n>label_contactName}"/>
+					<Input editable="false" value="{SupplierDetails>ContactName}"/>
+					<Label text="{i18n>label_country}"/>
+					<Input editable="false" value="{SupplierDetails>Country}"/>
+					<Label text="{i18n>label_postalCode}"/>
+					<Input editable="false" value="{SupplierDetails>PostalCode}"/>
+					<Label text="{i18n>label_city}"/>
+					<Input editable="false" value="{SupplierDetails>City}"/>
+					<Label text="{i18n>label_address}"/>
+					<Input editable="false" value="{SupplierDetails>Address}"/>
+					<Label text="{i18n>label_phone}"/>
+					<Input editable="false" value="{SupplierDetails>Phone}"/>
+				</f:content>
+			</f:SimpleForm>
+		</content>
+		<buttons>
+			<Button text="{i18n>button_ok}" press=".onDialogClose"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>
